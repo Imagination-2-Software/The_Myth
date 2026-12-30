@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  /* Provisional Dark Mythical Luxury Palette */
+  --background: #080809;
+  --surface: #151416;
+  --surface-elevated: #1c1a1e;
+  --primary: #c7a46b;
+  --primary-hover: #d9b882;
+  --foreground: #f0e9dd;
+  --foreground-secondary: #a39d93;
+  --foreground-muted: #6e6961;
+  --crimson: #641e2b;
+  --bronze: #806044;
+
+  /* Borders */
+  --border-subtle: rgba(240, 233, 221, 0.12);
+  --border-strong: rgba(199, 164, 107, 0.45);
+
+  /* Typography Scale */
+  --text-hero: clamp(3rem, 7vw, 6.5rem);
+  --text-h1: clamp(2.5rem, 5vw, 4.5rem);
+  --text-h2: clamp(2rem, 3.5vw, 3.25rem);
+  --text-h3: clamp(1.375rem, 2vw, 1.875rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-label: 0.75rem;
+
+  /* 8px Spacing System */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-6: 3rem;
+  --space-8: 4rem;
+  --space-12: 6rem;
+  --space-16: 8rem;
+
+  /* Container Widths */
+  --container-max: 1440px;
+  --container-editorial: 960px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-foreground: var(--foreground);
+  --color-crimson: var(--crimson);
+  --color-bronze: var(--bronze);
+
+  --font-serif: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
