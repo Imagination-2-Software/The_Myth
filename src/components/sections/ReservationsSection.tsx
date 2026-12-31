@@ -123,39 +123,70 @@ export function ReservationsSection() {
     }
   };
 
+  const buildWhatsappUrl = (data: ReservationInput, refCode?: string) => {
+    const lines = [
+      "Hello The Myth Sky Lounge,",
+      "",
+      "I would like to request a table reservation.",
+      "",
+      ...(refCode ? [`Booking Ref: ${refCode}`] : []),
+      `Guest Name: ${data.fullName}`,
+      `Mobile: ${data.mobile}`,
+      `Date: ${data.date}`,
+      `Time: ${data.time}`,
+      `Guests: ${data.guests}`,
+      `Occasion: ${data.occasion}`,
+      ...(data.specialRequests?.trim()
+        ? [`Special Requests: ${data.specialRequests.trim()}`]
+        : []),
+      "",
+      "Please confirm my reservation.",
+      "Thank you!",
+    ];
+
+    return `https://wa.me/918948455656?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
+
   const onSubmit = async (data: ReservationInput) => {
     setServerError(null);
+    let bookingReference = "WHATSAPP-ENQUIRY";
+
     try {
       const res = await fetch("/api/reservations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      const json = await res.json();
 
-      if (!res.ok) {
+      if (res.ok) {
+        const json = await res.json();
+        bookingReference = json.bookingReference || bookingReference;
+      } else if (res.status !== 503) {
+        const json = await res.json().catch(() => ({}));
         setServerError(
           json.error || "Unable to submit reservation request. Please try again."
         );
         return;
       }
-
-      setReceipt({
-        bookingReference: json.bookingReference,
-        date: data.date,
-        time: data.time,
-        guests: data.guests,
-      });
     } catch {
-      setServerError("Network error. Please call +91 8948455656.");
+      // Proceed to WhatsApp enquiry if backend is unreachable
     }
+
+    const waUrl = buildWhatsappUrl(
+      data,
+      bookingReference !== "WHATSAPP-ENQUIRY" ? bookingReference : undefined
+    );
+    window.open(waUrl, "_blank", "noopener,noreferrer");
+
+    setReceipt({
+      bookingReference,
+      date: data.date,
+      time: data.time,
+      guests: data.guests,
+    });
   };
 
-  const whatsappUrl = receipt
-    ? `https://wa.me/918948455656?text=${encodeURIComponent(
-        `Hello The Myth Sky Lounge, I have submitted a reservation request.\nRef: ${receipt.bookingReference}\nDate: ${receipt.date}\nTime: ${receipt.time}\nGuests: ${receipt.guests}`
-      )}`
-    : "#";
+  const whatsappUrl = receipt ? buildWhatsappUrl(watched, receipt.bookingReference !== "WHATSAPP-ENQUIRY" ? receipt.bookingReference : undefined) : "#";
 
   return (
     <section

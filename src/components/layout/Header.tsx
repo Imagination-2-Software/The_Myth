@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP, registerGsapPlugins } from "@/lib/gsap";
@@ -74,9 +75,17 @@ export function Header() {
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 md:px-10 lg:px-16">
           <Link
             href="/"
-            className="font-serif text-xl tracking-[0.24em] text-[#F0E9DD] uppercase transition-colors hover:text-[#C7A46B]"
+            aria-label="The Myth Sky Lounge — Home"
+            className="flex shrink-0 items-center"
           >
-            MYTH
+            <Image
+              src="/images/myth-logo.png"
+              alt="The Myth Sky Lounge"
+              width={160}
+              height={64}
+              priority
+              className="h-10 w-auto object-contain md:h-12 lg:h-14"
+            />
           </Link>
 
           <nav
